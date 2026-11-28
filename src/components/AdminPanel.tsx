@@ -1084,7 +1084,13 @@ export function AdminPanel({ adminToken, onTokenChange }: AdminPanelProps) {
                     className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-sky-600 hover:bg-sky-700 disabled:opacity-60 rounded-xl transition-colors whitespace-nowrap shrink-0 min-h-[44px]"
                   >
                     <RefreshCw className={`w-4 h-4 ${reconnectingBot ? 'animate-spin' : ''}`} />
-                    <span>{reconnectingBot ? 'Tekshirilmoqda...' : 'Ulanishni tekshirish'}</span>
+                    <span>
+                      {reconnectingBot
+                        ? 'Tekshirilmoqda...'
+                        : botStatus?.mode === 'webhook'
+                          ? 'Webhook ulash / Tekshirish'
+                          : 'Ulanishni tekshirish'}
+                    </span>
                   </button>
                 </div>
 
@@ -1103,7 +1109,7 @@ export function AdminPanel({ adminToken, onTokenChange }: AdminPanelProps) {
                       {botStatus?.connected
                         ? 'Faol va ulangan'
                         : botStatus?.configured
-                          ? 'Token kiritilgan, ulanmoqda'
+                          ? 'Token kiritilgan, ulanish kerak'
                           : 'Token sozlanmagan'}
                     </dd>
                   </div>
@@ -1116,9 +1122,9 @@ export function AdminPanel({ adminToken, onTokenChange }: AdminPanelProps) {
                   </div>
 
                   <div>
-                    <dt className="text-xs text-slate-500">Qabul qilingan (joriy sessiya)</dt>
-                    <dd className="mt-1 font-mono font-semibold text-slate-900 tabular-nums">
-                      {botStatus?.processedCount ?? 0} ta
+                    <dt className="text-xs text-slate-500">Ishlash rejimi</dt>
+                    <dd className="mt-1 font-medium text-slate-900">
+                      {botStatus?.mode === 'webhook' ? 'Webhook (Netlify)' : 'Polling (Server)'}
                     </dd>
                   </div>
 
@@ -1143,18 +1149,21 @@ export function AdminPanel({ adminToken, onTokenChange }: AdminPanelProps) {
                     </h3>
                     <ol className="list-decimal list-inside text-sm text-slate-700 space-y-1.5">
                       <li>
-                        Ilova sozlamalaridan <span className="font-semibold">Settings → Secrets</span>{' '}
+                        Netlifyda{' '}
+                        <span className="font-semibold">
+                          Site configuration → Environment variables
+                        </span>{' '}
+                        (yoki AI Studio’da <span className="font-semibold">Settings → Secrets</span>)
                         bo‘limini oching.
                       </li>
                       <li>
                         <code className="font-mono text-xs px-1.5 py-0.5 rounded bg-white border border-sky-200">
                           TELEGRAM_BOT_TOKEN
                         </code>{' '}
-                        nomi bilan o‘zingizning bot tokeningizni qo‘shing.
+                        nomi bilan bot tokeningizni qo‘shing va qayta deploy qiling.
                       </li>
                       <li>
-                        Server qayta ishga tushgach, yuqoridagi «Ulanishni tekshirish» tugmasini
-                        bosing.
+                        So‘ng yuqoridagi «Webhook ulash / Tekshirish» tugmasini bosing.
                       </li>
                     </ol>
                   </div>

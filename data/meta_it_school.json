@@ -1,0 +1,25 @@
+{
+  "nextId": 10,
+  "projects": [
+    {
+      "id": 9,
+      "group_name": "Backend n21",
+      "student_name": "Fayziniso Nazirjonova",
+      "site_name": "O'yin sayti",
+      "site_url": "https://uzraqam-com.netlify.app/",
+      "description": "",
+      "source": "telegram",
+      "telegram_username": "Fayziniso_Nazirjonova",
+      "telegram_chat_id": "1224758441",
+      "status": "published",
+      "featured": false,
+      "created_at": "2026-11-28T08:02:44.436Z",
+      "updated_at": "2026-11-28T08:02:44.436Z"
+    }
+  ],
+  "botSessions": {},
+  "adminSettings": {
+    "initial_seeded": "true",
+    "demo_seed_cleaned": "true"
+  }
+}

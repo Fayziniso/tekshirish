@@ -41,6 +41,8 @@ export interface BotStatusInfo {
   lastPollAt: string | null;
   processedCount: number;
   error: string | null;
+  mode?: 'polling' | 'webhook';
+  webhookUrl?: string | null;
 }
 
 export interface PublicProjectsResponse {
