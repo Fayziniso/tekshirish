@@ -1,0 +1,6 @@
+{
+  "name": "Meta IT School — O'quvchilar Loyihalari Portali",
+  "description": "Meta IT School o'quvchilari yaratgan veb-saytlar jamlanmasi, Telegram bot orqali avtomatik qabul va qulay admin panel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
